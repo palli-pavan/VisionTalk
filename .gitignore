@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+*$py.class
+temp_audio_*.mp3
+error.log
+.env
+.venv
+env/
+venv/

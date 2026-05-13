@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assistive Smart Keyboard</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #050508;
+            --primary: #5a32fa;
+            --secondary: #ff3366;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.05);
+            --text: #f0f0f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text);
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 15% 50%, rgba(90, 50, 250, 0.15), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(255, 51, 102, 0.15), transparent 25%);
+            background-attachment: fixed;
+        }
+
+        /* Glassmorphism Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 5, 8, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #fff, #aaa);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px 50px;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, #a0a0b0 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero span {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #889;
+            max-width: 600px;
+            margin-bottom: 50px;
+            line-height: 1.6;
+        }
+
+        /* Modules Section */
+        .modules {
+            padding: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+        }
+
+        .module-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 50px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .module-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .module-card i.icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .card-keyboard i.icon {
+            background: linear-gradient(135deg, #00ff88, #00bfff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card-exam i.icon {
+            background: linear-gradient(135deg, #ff3366, #ff9933);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .module-card h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .module-card p {
+            color: #889;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        /* Launch Buttons */
+        .btn-launch {
+            position: relative;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            overflow: hidden;
+            z-index: 1;
+            width: 100%;
+        }
+
+        .btn-keyboard {
+            background: linear-gradient(90deg, #00bfff, #00ff88);
+            box-shadow: 0 10px 20px rgba(0, 255, 136, 0.2);
+        }
+
+        .btn-exam {
+            background: linear-gradient(90deg, #ff3366, #ff9933);
+            box-shadow: 0 10px 20px rgba(255, 51, 102, 0.2);
+        }
+
+        .btn-launch:hover {
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        .btn-launch:disabled {
+            background: #333;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Status Indicator */
+        .status-badge {
+            margin-top: 30px;
+            padding: 10px 25px;
+            border-radius: 30px;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s ease;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #555;
+            box-shadow: 0 0 10px #555;
+        }
+
+        .status-badge.online .dot {
+            background: #00ff88;
+            box-shadow: 0 0 15px #00ff88;
+            animation: pulse-green 2s infinite;
+        }
+
+        .status-badge.offline .dot {
+            background: #ff3366;
+            box-shadow: 0 0 15px #ff3366;
+        }
+
+        @keyframes pulse-green {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(0, 255, 136, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 255, 136, 0);
+            }
+        }
+
+
+
+        /* Particle Background animation */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100px) scale(2);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo"><i class="fa-solid fa-eye"></i> GazeFlow UI</div>
+        <div class="status-badge offline" id="navStatus">
+            <div class="dot"></div>
+            <span id="navStatusText">System Offline</span>
+        </div>
+    </nav>
+
+    <div class="particles" id="particles"></div>
+
+    <section class="hero">
+        <h1>Control your world<br>using <span>AI Vision.</span></h1>
+        <p>A next-generation hands-free keyboard interface driven by 3D Face Meshing, Fuzzy Logic, and PyGame Hardware
+            Acceleration.</p>
+
+        <a href="#modules" class="btn-launch"
+            style="background: linear-gradient(90deg, #5a32fa, #ff3366); box-shadow: 0 10px 20px rgba(90, 50, 250, 0.3); width: auto; padding: 20px 50px; text-decoration: none; display: inline-block;">
+            <i class="fa-solid fa-arrow-down"></i> Enter Platform
+        </a>
+    </section>
+
+    <section id="modules" class="modules">
+        <div class="module-card card-keyboard">
+            <i class="fa-solid fa-keyboard icon"></i>
+            <h3>Smart Keyboard</h3>
+            <p>Hands-free typing using eye gaze and blink detection with fuzzy logic-based selection accuracy.</p>
+            <button class="btn-launch btn-keyboard" onclick="launchModule('keyboard', this)">
+                <i class="fa-solid fa-rocket"></i> Launch Keyboard
+            </button>
+        </div>
+
+        <div class="module-card card-exam">
+            <i class="fa-solid fa-file-contract icon"></i>
+            <h3>Online MCQ Exam</h3>
+            <p>Attempt online multiple-choice exams using intuitive eye gaze navigation and blink-based answer
+                selection.</p>
+            <button class="btn-launch btn-exam" onclick="launchModule('exam', this)">
+                <i class="fa-solid fa-rocket"></i> Launch Exam
+            </button>
+        </div>
+    </section>
+
+    <script>
+        // Generate CSS Particles
+        const particleContainer = document.getElementById('particles');
+        for (let i = 0; i < 30; i++) {
+            let p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            p.style.animationDelay = (Math.random() * 10) + 's';
+            particleContainer.appendChild(p);
+        }
+
+        const statuses = [document.getElementById("navStatus")];
+        const statusTexts = [document.getElementById("navStatusText")];
+        let buttons = document.querySelectorAll('.modules .btn-launch');
+
+        function setStatus(isOnline, textMsg) {
+            statuses.forEach(s => s.className = `status-badge ${isOnline ? 'online' : 'offline'}`);
+            statusTexts.forEach(t => t.innerText = textMsg);
+
+            buttons.forEach(btn => {
+                if (isOnline) {
+                    btn.disabled = true;
+                    btn.innerHTML = '<i class="fa-solid fa-microchip"></i> Module Running';
+                } else {
+                    btn.disabled = false;
+                    // Reset text based on class
+                    if (btn.classList.contains('btn-keyboard')) btn.innerHTML = '<i class="fa-solid fa-rocket"></i> Launch Keyboard';
+                    if (btn.classList.contains('btn-exam')) btn.innerHTML = '<i class="fa-solid fa-rocket"></i> Launch Exam';
+                }
+            });
+        }
+
+        function pollStatus() {
+            fetch("/status")
+                .then(res => res.json())
+                .then(data => {
+                    if (data.running) {
+                        setStatus(true, "AI Models Active (Camera On)");
+                    } else {
+                        setStatus(false, "System Offline");
+                    }
+                }).catch(err => setStatus(false, "Server Disconnected"));
+        }
+
+        function launchModule(moduleName, btnElement) {
+            btnElement.disabled = true;
+            btnElement.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Booting PyGame...';
+
+            // Disable other buttons
+            buttons.forEach(b => b.disabled = true);
+
+            fetch(`/launch/${moduleName}`, { method: "POST" })
+                .then(res => res.json())
+                .then(data => {
+                    setTimeout(pollStatus, 3000);
+                })
+                .catch(err => {
+                    alert("Failed to connect to local server.");
+                    pollStatus();
+                });
+        }
+
+        setInterval(pollStatus, 3000);
+        pollStatus();
+    </script>
+</body>
+
+</html>
